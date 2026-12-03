@@ -1,0 +1,74 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "http://example.org/fhir/Patient/pat-318862",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pat-318862",
+        "identifier": [ { "type": { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/v2-0203", "code": "MR" } ] }, "value": "MRN318862" } ],
+        "name": [ { "family": "Bramblewood", "given": [ "Thaddeus", "O" ] } ],
+        "gender": "male",
+        "birthDate": "1981-02-27",
+        "address": [ { "line": [ "77 Cobblestone Road" ], "city": "Larkspur Falls", "state": "OH", "postalCode": "43215" } ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Organization/org-lakeshore",
+      "resource": { "resourceType": "Organization", "id": "org-lakeshore", "name": "Lakeshore Health Plan" }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Coverage/cov-318862",
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "cov-318862",
+        "status": "active",
+        "subscriberId": "XQH551902614",
+        "beneficiary": { "reference": "Patient/pat-318862" },
+        "payor": [ { "reference": "Organization/org-lakeshore" } ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Claim/clm-30091",
+      "resource": {
+        "resourceType": "Claim",
+        "id": "clm-30091",
+        "identifier": [ { "value": "CLM30091882" } ],
+        "status": "active",
+        "type": { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/claim-type", "code": "professional" } ] },
+        "use": "claim",
+        "patient": { "reference": "Patient/pat-318862" },
+        "billablePeriod": { "start": "2026-03-03", "end": "2026-03-03" },
+        "created": "2026-03-04",
+        "provider": { "display": "Fernbrook Cardiology Clinic" },
+        "priority": { "coding": [ { "code": "normal" } ] },
+        "diagnosis": [ { "sequence": 1, "diagnosisCodeableConcept": { "coding": [ { "system": "http://hl7.org/fhir/sid/icd-10-cm", "code": "E78.5" } ] } } ],
+        "insurance": [ { "sequence": 1, "focal": true, "coverage": { "reference": "Coverage/cov-318862" } } ],
+        "item": [ { "sequence": 1, "productOrService": { "coding": [ { "system": "http://www.ama-assn.org/go/cpt", "code": "80061", "display": "Lipid panel" } ] }, "net": { "value": 64.0, "currency": "USD" } } ],
+        "total": { "value": 64.0, "currency": "USD" }
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/ExplanationOfBenefit/eob-30091",
+      "resource": {
+        "resourceType": "ExplanationOfBenefit",
+        "id": "eob-30091",
+        "status": "active",
+        "type": { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/claim-type", "code": "professional" } ] },
+        "use": "claim",
+        "patient": { "reference": "Patient/pat-318862" },
+        "created": "2026-03-12",
+        "insurer": { "reference": "Organization/org-lakeshore" },
+        "provider": { "display": "Fernbrook Cardiology Clinic" },
+        "claim": { "reference": "Claim/clm-30091" },
+        "outcome": "complete",
+        "insurance": [ { "focal": true, "coverage": { "reference": "Coverage/cov-318862" } } ],
+        "total": [
+          { "category": { "coding": [ { "code": "submitted" } ] }, "amount": { "value": 64.0, "currency": "USD" } },
+          { "category": { "coding": [ { "code": "benefit" } ] }, "amount": { "value": 51.2, "currency": "USD" } }
+        ]
+      }
+    }
+  ]
+}

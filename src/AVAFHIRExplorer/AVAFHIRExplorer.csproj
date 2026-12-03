@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The window: the files, server results and resources; a resource's tree with its R4 definitions beside its JSON;
+       the patient chart with trends, the reference graph, FHIRPath, search, problems and the FHIR server tab; the AI
+       Chat (F12) and the doors for outside agents. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>AVAFHIRExplorer</AssemblyName>
+    <RootNamespace>AVAFHIRExplorer</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.12" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.12" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.12" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.12" />
+    <!-- Avalonia.FreeDesktop 11.3.12 pulls Tmds.DBus.Protocol 0.21.2, which has a high-severity advisory
+         (CVE-2026-39959); take the patched one. -->
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
+    <!-- The MCP server with no window: Avalonia headless with Skia, so render_view draws as the window does. -->
+    <PackageReference Include="Avalonia.Headless" Version="11.3.12" />
+    <PackageReference Include="Avalonia.Skia" Version="11.3.12" />
+    <!-- The AI Chat's Anthropic API (Claude, or a local server that speaks it). -->
+    <PackageReference Include="Anthropic" Version="13.3.0" />
+    <ProjectReference Include="..\AVAFHIRExplorer.Core\AVAFHIRExplorer.Core.csproj" />
+    <ProjectReference Include="..\AVAFHIRExplorer.Mcp\AVAFHIRExplorer.Mcp.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AVAFHIRExplorer.Tests" />
+  </ItemGroup>
+</Project>

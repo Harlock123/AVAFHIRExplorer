@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Reading FHIR R4: JSON, XML and NDJSON, the R4 definitions (types, value sets, search parameters, invariants),
+       FHIRPath, search, validation, the patient chart, references, conversions, de-identification, the read-only
+       server client and export. No Avalonia, so the tests check it without a window. -->
+  <PropertyGroup>
+    <RootNamespace>AVAFHIRExplorer.Core</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Excel export (.xlsx). -->
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The FHIR R4 definitions, built by tools/make_definitions.py from the specification (CC0). -->
+    <EmbeddedResource Include="Definitions/r4.json.gz" LogicalName="AVAFHIRExplorer.Core.Definitions.r4.json.gz" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AVAFHIRExplorer.Tests" />
+  </ItemGroup>
+</Project>

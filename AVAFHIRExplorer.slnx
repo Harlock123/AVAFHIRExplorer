@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AVAFHIRExplorer.Core/AVAFHIRExplorer.Core.csproj" />
+    <Project Path="src/AVAFHIRExplorer.Mcp/AVAFHIRExplorer.Mcp.csproj" />
+    <Project Path="src/AVAFHIRExplorer/AVAFHIRExplorer.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AVAFHIRExplorer.Tests/AVAFHIRExplorer.Tests.csproj" />
+  </Folder>
+</Solution>

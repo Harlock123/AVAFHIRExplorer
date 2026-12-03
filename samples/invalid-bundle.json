@@ -1,0 +1,96 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:11111111-2222-4333-8444-555555555555",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pat-bad-1",
+        "gender": "F",
+        "birthDate": "1985-02-30",
+        "name": {
+          "family": "Oddment",
+          "given": [
+            "Pell"
+          ]
+        },
+        "favouriteColour": "teal",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": ""
+          }
+        ],
+        "contact": [
+          {
+            "relationship": [
+              {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0131",
+                    "code": "N",
+                    "display": "Next-of-Kin"
+                  }
+                ],
+                "text": "Next-of-Kin"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:11111111-2222-4333-8444-555555555555",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-bad-1",
+        "status": "done",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ],
+          "text": "Heart rate"
+        },
+        "subject": {
+          "reference": "Patient/pat-missing"
+        },
+        "valueQuantity": {
+          "value": "seventy",
+          "unit": "/min"
+        },
+        "dataAbsentReason": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
+              "code": "unknown",
+              "display": "Unknown"
+            }
+          ],
+          "text": "Unknown"
+        },
+        "effectivePeriod": {
+          "start": "2026-05-02T10:00:00Z",
+          "end": "2026-05-01T10:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:66666666-7777-4888-9999-000000000000",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-bad-1",
+        "class": {
+          "code": "AMB"
+        },
+        "subject": {
+          "reference": "Practitioner/prac-3310"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Patient xmlns="http://hl7.org/fhir">
+  <id value="pat-455201"/>
+  <identifier>
+    <type><coding><system value="http://terminology.hl7.org/CodeSystem/v2-0203"/><code value="MR"/></coding></type>
+    <value value="MRN455201"/>
+  </identifier>
+  <name>
+    <use value="official"/>
+    <family value="Vantongeren"/>
+    <given value="Marisol"/>
+    <given value="E"/>
+  </name>
+  <telecom><system value="phone"/><value value="(608) 555-0123"/><use value="mobile"/></telecom>
+  <gender value="female"/>
+  <birthDate value="1992-07-05"/>
+  <address><line value="2210 Juniper Crest Drive"/><city value="Mapleridge"/><state value="WI"/><postalCode value="53703"/></address>
+</Patient>
