@@ -21,8 +21,17 @@ definitions, search and FHIRPath the window uses. Agents get de-identified value
 ## Download
 
 Builds for Windows, macOS and Linux (Intel/AMD and ARM) are on the
-[latest release](https://github.com/Harlock123/AVAFHIRExplorer/releases/tag/latest). Unzip or untar and run
-`AVAFHIRExplorer` (`AVAFHIRExplorer.exe` on Windows); nothing else needs installing.
+[latest release](https://github.com/Harlock123/AVAFHIRExplorer/releases/tag/latest); nothing else needs installing.
+Unzip or untar, then:
+
+- **Windows:** run `AVAFHIRExplorer.exe`.
+- **macOS:** open `AVAFHIRExplorer.app` (drag it to Applications if you like). It isn't signed with a developer
+  certificate, so the first time, right-click it and choose *Open*. The program itself, for `--mcp` and the other
+  command lines below, is `AVAFHIRExplorer.app/Contents/MacOS/AVAFHIRExplorer`.
+- **Linux:** run `./AVAFHIRExplorer`. To put it in the app launcher (Omarchy's included) with its icon, and have file
+  managers offer it for FHIR files (JSON, XML and NDJSON), run `./AVAFHIRExplorer install-desktop` once; again if you
+  move it, and `./AVAFHIRExplorer uninstall-desktop` takes it out. It writes
+  `~/.local/share/applications/avafhirexplorer.desktop` and the icon, and needs no root.
 
 ## What it reads
 
@@ -246,6 +255,14 @@ dotnet test AVAFHIRExplorer.slnx
 python3 tools/make_definitions.py DEFINITIONS_FOLDER                              # rebuild the R4 definitions
 ```
 
+**The icon** (the app's own): resources and the references between them, as the reference graph draws them, a
+patient in the middle linked to four resources about them. It is drawn in
+`src/AVAFHIRExplorer/Assets/Icon/AppIcon.svg` (and `AppIcon-small.svg`, simpler, on a pixel grid for 16 to 24 px);
+`make-icons.sh` beside them renders `AppIcon.ico` (the Windows .exe's `ApplicationIcon`, and every window's icon by
+`App`'s style), `AppIcon.png` (the Linux desktop entry's) and `AppIcon.icns` (the macOS app bundle's). The build puts
+the macOS program in `AVAFHIRExplorer.app` with the icon and `packaging/macos/Info.plist`, on Linux like everything
+else: the SDK has already signed the program ad hoc, which is all Apple silicon asks.
+
 ## Testing
 
 The tests cover the R4 definitions; reading JSON, XML and NDJSON; XML both ways (every sample comes back the same);
@@ -277,8 +294,8 @@ The first runs the chat on a real model through both APIs. The second writes the
 - `src/AVAFHIRExplorer.Mcp`: the MCP server: its tools (`FhirTools*.cs`), recipes, the working folder (`Workspace`),
   hosting, the pipe and network doors and the `--mcp` command line.
 - `src/AVAFHIRExplorer`: the window (`MainWindow*.cs`, built in code), the trend and reference graphs (`Graphs`), the
-  JSON view and the agents' pictures (`RawText`), and `Agents/`: the AI Chat, the window's side of the doors, `--mcp`
-  with no window, and the settings.
+  JSON view and the agents' pictures (`RawText`), `Agents/`: the AI Chat, the window's side of the doors, `--mcp`
+  with no window, and the settings; `DesktopEntry` (`install-desktop`) and `Assets/Icon/`.
 - `tests/AVAFHIRExplorer.Tests`: xUnit v3, with Avalonia.Headless for the window.
 - `tools/`: `make_definitions.py` (the R4 definitions) and `make_samples.py` (the made-up samples).
 - `samples/`: the made-up files.

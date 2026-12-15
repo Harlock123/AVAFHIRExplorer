@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <!-- AppIcon.svg for the smallest sizes (16 to 24), on the pixel grid: the patient in the middle, four linked
+       resources at the corners; no figure, no outline. -->
+  <rect x="0" y="0" width="16" height="16" rx="3" fill="#1e1c3a"/>
+  <rect x="0.5" y="0.5" width="15" height="15" rx="2.5" fill="none" stroke="#4a4678" stroke-width="1"/>
+  <g stroke="#8a8fb8" stroke-width="1.5">
+    <line x1="4" y1="4" x2="12" y2="12"/><line x1="12" y1="4" x2="4" y2="12"/>
+  </g>
+  <rect x="2" y="2" width="4" height="4" rx="1.5" fill="#c3a6ff"/>
+  <rect x="10" y="2" width="4" height="4" rx="1.5" fill="#7fd1c7"/>
+  <rect x="10" y="10" width="4" height="4" rx="1.5" fill="#f2d18b"/>
+  <rect x="2" y="10" width="4" height="4" rx="1.5" fill="#8fd694"/>
+  <rect x="5" y="5" width="6" height="6" rx="2.5" fill="#8db8ff"/>
+</svg>

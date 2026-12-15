@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- AVA FHIR Explorer's icon: resources and the references between them, as the reference graph draws them: a
+       patient in the middle, linked to four resources about them.
+       The source of AppIcon.ico, AppIcon.png and AppIcon.icns (with AppIcon-small.svg for the smallest sizes):
+       run make-icons.sh beside it after changing it. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#262447"/>
+      <stop offset="1" stop-color="#121124"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="40" fill="url(#bg)"/>
+  <rect x="9.5" y="9.5" width="237" height="237" rx="38.5" fill="none" stroke="#4a4678" stroke-width="3"/>
+  <!-- references -->
+  <g stroke="#8a8fb8" stroke-width="9" stroke-linecap="round">
+    <line x1="128" y1="128" x2="66" y2="66"/>
+    <line x1="128" y1="128" x2="190" y2="66"/>
+    <line x1="128" y1="128" x2="190" y2="190"/>
+    <line x1="128" y1="128" x2="66" y2="190"/>
+  </g>
+  <!-- the resources they point at -->
+  <circle cx="66"  cy="66"  r="26" fill="#c3a6ff"/>
+  <circle cx="190" cy="66"  r="26" fill="#7fd1c7"/>
+  <circle cx="190" cy="190" r="26" fill="#f2d18b"/>
+  <circle cx="66"  cy="190" r="26" fill="#8fd694"/>
+  <!-- the patient -->
+  <circle cx="128" cy="128" r="40" fill="#8db8ff" stroke="#121124" stroke-width="8"/>
+  <circle cx="128" cy="116" r="12" fill="#1d2a52"/>
+  <path d="M104 150 a24 22 0 0 1 48 0 z" fill="#1d2a52"/>
+</svg>

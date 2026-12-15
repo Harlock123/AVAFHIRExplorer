@@ -8,6 +8,8 @@
     <RootNamespace>AVAFHIRExplorer</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <!-- The .exe's icon on Windows (Explorer, shortcuts, the taskbar). Assets/Icon/make-icons.sh makes it. -->
+    <ApplicationIcon>Assets\Icon\AppIcon.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="11.3.12" />
@@ -24,6 +26,12 @@
     <PackageReference Include="Anthropic" Version="13.3.0" />
     <ProjectReference Include="..\AVAFHIRExplorer.Core\AVAFHIRExplorer.Core.csproj" />
     <ProjectReference Include="..\AVAFHIRExplorer.Mcp\AVAFHIRExplorer.Mcp.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Every window's icon (App.cs's Window style): the title bar, and the taskbar on Windows and X11. -->
+    <AvaloniaResource Include="Assets\Icon\AppIcon.ico" />
+    <!-- The 512 px picture install-desktop puts beside the Linux desktop entry. -->
+    <EmbeddedResource Include="Assets\Icon\AppIcon.png" LogicalName="AppIcon.png" />
   </ItemGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />

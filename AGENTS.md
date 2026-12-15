@@ -24,6 +24,7 @@ dotnet run --project src/AVAFHIRExplorer -- --mcp --root FOLDER [--real] [--serv
 dotnet run --project src/AVAFHIRExplorer -- --mcp --attach                               # a bridge to the open window
 dotnet run --project src/AVAFHIRExplorer -- --mcp --http 8781 --root FOLDER              # over the network, with a token
 dotnet run --project src/AVAFHIRExplorer -- --deidentify INPUT OUTPUT                     # de-identified copies
+dotnet run --project src/AVAFHIRExplorer -- install-desktop                              # Linux: the app launcher entry (uninstall-desktop)
 FHIR_SHOTS=/tmp/shots dotnet test --filter Screenshots                                   # the README's pictures, headless
 FHIR_LIVE_SERVER=http://localhost:11434 FHIR_LIVE_MODEL=qwen3:1.7b dotnet test --filter LiveModelTests
 python3 tools/make_definitions.py FOLDER   # FOLDER: HL7's R4 definitions.json.zip, unzipped (hl7.org/fhir/R4)
@@ -108,6 +109,13 @@ python3 tools/make_samples.py              # rewrites the made-up samples
 - **No real model, keys, servers or user settings in tests.** `SettingsIsolation` points `AgentSettings.FolderOverride`
   at a temporary folder; chat tests answer from the fake model servers; server tests use `CoreTests.FakeServer`.
 - **Don't name a Window method `Show()`**: it hides `Window.Show` and breaks the headless tests.
+- **The icon** is drawn in `src/AVAFHIRExplorer/Assets/Icon/AppIcon.svg` (and `AppIcon-small.svg` for 16 to 24 px);
+  run `Assets/Icon/make-icons.sh` after changing either and commit the `.ico`, `.png` and `.icns` it writes. Every
+  window gets the icon from a style in `App.cs`, so new windows (and dialogs made with `new Window`) need nothing. On
+  macOS the build (`build.yml`, on Linux, no codesign: the SDK signs ad hoc) puts everything published in
+  `AVAFHIRExplorer.app/Contents/MacOS` with `AppIcon.icns` and `packaging/macos/Info.plist`. On Linux,
+  `AVAFHIRExplorer install-desktop` (`DesktopEntry.cs`, run by `Program` before anything else) writes a desktop entry
+  whose `StartupWMClass` is the window's X11 class, the assembly name `AVAFHIRExplorer`.
 - **No real files in the repository.** Samples use invented patients, identifiers and addresses.
 
 ## Making a change
