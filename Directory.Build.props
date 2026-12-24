@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <Product>AVA FHIR Explorer</Product>
-    <Version>0.1.0</Version>
+    <Version>1.1.0</Version>
     <Copyright>Copyright (c) 2026 Lonnie Watson</Copyright>
   </PropertyGroup>
 </Project>

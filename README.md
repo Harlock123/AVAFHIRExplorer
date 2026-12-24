@@ -25,13 +25,18 @@ Builds for Windows, macOS and Linux (Intel/AMD and ARM) are on the
 Unzip or untar, then:
 
 - **Windows:** run `AVAFHIRExplorer.exe`.
-- **macOS:** open `AVAFHIRExplorer.app` (drag it to Applications if you like). It isn't signed with a developer
-  certificate, so the first time, right-click it and choose *Open*. The program itself, for `--mcp` and the other
+- **macOS:** open `AVAFHIRExplorer.app` (drag it to Applications if you like). It isn't signed with an Apple
+  developer ID, so the first time macOS won't open it: choose **Done**, then in **System Settings › Privacy &
+  Security** scroll down to the note about AVAFHIRExplorer and click **Open Anyway**. If macOS says instead that the
+  app "is damaged", it isn't: run `xattr -dr com.apple.quarantine AVAFHIRExplorer.app` once in Terminal, in the
+  folder it is in. The program itself, for `--mcp` and the other
   command lines below, is `AVAFHIRExplorer.app/Contents/MacOS/AVAFHIRExplorer`.
 - **Linux:** run `./AVAFHIRExplorer`. To put it in the app launcher (Omarchy's included) with its icon, and have file
   managers offer it for FHIR files (JSON, XML and NDJSON), run `./AVAFHIRExplorer install-desktop` once; again if you
   move it, and `./AVAFHIRExplorer uninstall-desktop` takes it out. It writes
   `~/.local/share/applications/avafhirexplorer.desktop` and the icon, and needs no root.
+
+`AVAFHIRExplorer --version` (or `-v`) prints the name and version and opens no window.
 
 ## What it reads
 
@@ -259,9 +264,11 @@ python3 tools/make_definitions.py DEFINITIONS_FOLDER                            
 patient in the middle linked to four resources about them. It is drawn in
 `src/AVAFHIRExplorer/Assets/Icon/AppIcon.svg` (and `AppIcon-small.svg`, simpler, on a pixel grid for 16 to 24 px);
 `make-icons.sh` beside them renders `AppIcon.ico` (the Windows .exe's `ApplicationIcon`, and every window's icon by
-`App`'s style), `AppIcon.png` (the Linux desktop entry's) and `AppIcon.icns` (the macOS app bundle's). The build puts
-the macOS program in `AVAFHIRExplorer.app` with the icon and `packaging/macos/Info.plist`, on Linux like everything
-else: the SDK has already signed the program ad hoc, which is all Apple silicon asks.
+`App`'s style), `AppIcon.png` (the Linux desktop entry's) and `AppIcon.icns` (the macOS app bundle's). The macOS builds
+are made on a Mac (`macos-15` in CI): the program goes in `AVAFHIRExplorer.app` with the icon and
+`packaging/macos/Info.plist`, and `codesign` seals the whole bundle (ad hoc). CI also checks every download is one
+file with everything inside (`tools/check_single_file.py`) and that every Windows `.exe` carries the icon
+(`tools/check_exe_icon.py`).
 
 ## Testing
 

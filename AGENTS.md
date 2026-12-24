@@ -111,9 +111,14 @@ python3 tools/make_samples.py              # rewrites the made-up samples
 - **Don't name a Window method `Show()`**: it hides `Window.Show` and breaks the headless tests.
 - **The icon** is drawn in `src/AVAFHIRExplorer/Assets/Icon/AppIcon.svg` (and `AppIcon-small.svg` for 16 to 24 px);
   run `Assets/Icon/make-icons.sh` after changing either and commit the `.ico`, `.png` and `.icns` it writes. Every
-  window gets the icon from a style in `App.cs`, so new windows (and dialogs made with `new Window`) need nothing. On
-  macOS the build (`build.yml`, on Linux, no codesign: the SDK signs ad hoc) puts everything published in
-  `AVAFHIRExplorer.app/Contents/MacOS` with `AppIcon.icns` and `packaging/macos/Info.plist`. On Linux,
+  window gets the icon from a style in `App.cs`, so new windows (and dialogs made with `new Window`) need nothing. The
+  macOS builds are made on a `macos-15` runner: `build.yml` puts the program in `AVAFHIRExplorer.app/Contents/MacOS`
+  with `AppIcon.icns` and `packaging/macos/Info.plist` (`__VERSION__` filled in from `Directory.Build.props`), seals
+  the bundle with an ad hoc `codesign`, and starts the arm64 one with `--version`. CI checks every Windows `.exe`
+  embeds the icon (`tools/check_exe_icon.py`) and every program is one self-extracting file
+  (`tools/check_single_file.py`); keep both. `--version`/`-v` prints `AVAFHIRExplorer <version>` with no window. Tagged
+  releases start their notes with `packaging/release-install.md`; each build job attaches its own file to the release
+  (no Actions artifacts: the account's artifact storage is full). On Linux,
   `AVAFHIRExplorer install-desktop` (`DesktopEntry.cs`, run by `Program` before anything else) writes a desktop entry
   whose `StartupWMClass` is the window's X11 class, the assembly name `AVAFHIRExplorer`.
 - **No real files in the repository.** Samples use invented patients, identifiers and addresses.
